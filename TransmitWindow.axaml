@@ -1,0 +1,455 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Project.TransmitWindow"
+        Title="Передача данных"
+        Width="800"
+        Height="600"
+        Background="#F0F4F8">
+
+	<Grid RowDefinitions="*, *, auto"
+          ColumnDefinitions="*, *">
+
+		<!-- ЯЧЕЙКА 1: СОКЕТ -->
+		<Border Grid.Row="0" Grid.Column="0"
+				Background="#E8F4FD"
+				BorderBrush="#90CDF4"
+				BorderThickness="1"
+				CornerRadius="8"
+				Margin="10">
+
+			<Grid Margin="10">
+
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+				</Grid.RowDefinitions>
+				
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="70"/>
+					<ColumnDefinition Width="*"/>
+				</Grid.ColumnDefinitions>
+
+				<!-- Строка 0: заголовок СОКЕТ -->
+				<TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan ="2"
+						   Text="СОКЕТ"
+						   FontSize="14"
+						   FontWeight="Bold"
+						   Foreground="#2C5282"
+						   Opacity="0.6"
+						   Margin="0,0,0,10"/>
+
+				<!-- Строка 1: Куда (подпись) -->
+				<TextBlock Grid.Row="1" Grid.Column="0"
+						   Text="Куда:"
+						   FontSize="13"
+						   Foreground="#2C5282"
+						   Margin="0,5,0,5"/>
+
+				<!-- поле ввода IP -->
+				<StackPanel Grid.Row="1" Grid.Column="1"
+						Orientation="Horizontal"
+						Spacing="5"
+						Margin="0,5,0,10">
+						<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+						<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
+						<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+						<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
+						<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+						<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
+						<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+				</StackPanel>
+
+				<!-- Строка 2: Порт (подпись) -->
+				<TextBlock Grid.Row="2" Grid.Column="0"
+						   Text="Порт:"
+						   FontSize="13"
+						   Foreground="#2C5282"
+						   Margin="0,5,0,5"/>
+				<TextBox Grid.Row="2" Grid.Column="1"
+						   PlaceholderText="Номер порта"
+						   FontSize="13"
+						   Margin="0,5,0,10"
+						   Padding="8,6"
+						   Background="#6ca2d4"/>
+				
+
+				<!-- Протокол  -->
+				<TextBlock Grid.Row="3" Grid.Column="0"
+						   Text="Протокол:"
+						   FontSize="13"
+						   Foreground="#2C5282"
+						   Margin="0,10,0,20"/>
+
+				<!-- выпадающий список -->
+				<ComboBox Grid.Row="3" Grid.Column="1"
+						  PlaceholderText="Выберите протокол"
+						  FontSize="12"
+						  Margin="0,5,0,0"
+						  Padding="8,6"
+						  Background="#6ca2d4">
+					<ComboBoxItem>TCP</ComboBoxItem>
+					<ComboBoxItem>UDP</ComboBoxItem>
+				</ComboBox>
+
+			</Grid>
+		</Border>
+
+		<!-- ЯЧЕЙКА 2: ХАРАКТЕРИСТИКИ -->
+		<Border Grid.Row="0" Grid.Column="1"
+				Background="#E8F4FD"
+				BorderBrush="#90CDF4"
+				BorderThickness="1"
+				CornerRadius="8"
+				Margin="10">
+
+			<Grid Margin="10" ColumnSpacing="10">
+
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+				</Grid.RowDefinitions>
+
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="Auto"/>
+					<ColumnDefinition Width="*"/>
+					<ColumnDefinition Width="Auto"/>
+				</Grid.ColumnDefinitions>
+
+				<!-- Заголовок -->
+				<TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+						   Text="ХАРАКТЕРИСТИКИ"
+						   FontSize="14"
+						   FontWeight="Bold"
+						   Foreground="#2C5282"
+						   Opacity="0.6"
+						   Margin="0,0,0,10"/>
+
+				<!-- Строка 1: Количество пакетов -->
+				<TextBlock Grid.Row="1" Grid.Column="0"
+						   Text="Количество пакетов:"
+						   FontSize="13"
+						   Foreground="#2C5282"
+						   VerticalAlignment="Center"
+						   TextWrapping="Wrap"
+						   MinWidth="110"
+						   Margin="10"/>
+
+				<!-- Поле для ввода (одиночное или диапазон) -->
+				<StackPanel Grid.Row="1" Grid.Column="1"
+							Orientation="Horizontal"
+							Spacing="5"
+							VerticalAlignment="Center"
+							Margin="2">
+
+					<!-- Диапазон "от" -->
+					<TextBox x:Name="PacketsFromBox"
+							 PlaceholderText="от"
+							 FontSize="12"
+							 Width="60"
+							 Padding="6,4"
+							 Background="#6ca2d4"
+							 IsVisible="False"
+							 Margin="2"/>
+
+					<!-- Одиночное поле -->
+					<TextBox x:Name="PacketsSingleBox"
+							 PlaceholderText="число"
+							 FontSize="12"
+							 Width="80"
+							 Padding="6,4"
+							 Background="#6ca2d4"
+							 Margin="2"/>
+
+					<!-- Диапазон "до" -->
+					<TextBox x:Name="PacketsToBox"
+							 PlaceholderText="до"
+							 FontSize="12"
+							 Width="60"
+							 Padding="6,4"
+							 Background="#6ca2d4"
+							 IsVisible="False"
+							 Margin="2"/>
+
+				</StackPanel>
+
+				<!-- Кнопка переключения диапазона -->
+				<ToggleButton Grid.Row="1" Grid.Column="2"
+							  x:Name="PacketsRangeToggle"
+							  Content="✔"
+							  FontSize="11"
+							  Background ="#2b5d8c"
+							  Padding="8,4"
+							  Margin="10"
+							  VerticalAlignment="Center"/>
+
+				<!-- Строка 2: Пауза между пакетами -->
+				<TextBlock Grid.Row="2" Grid.Column="0"
+						   Text="Пауза между пакетами:"
+						   FontSize="13"
+						   Foreground="#2C5282"
+						   VerticalAlignment="Center"
+						   TextWrapping="Wrap"
+						   MinWidth="110"
+						   Margin="2"/>
+
+				<StackPanel Grid.Row="2" Grid.Column="1"
+							Orientation="Horizontal"
+							Spacing="5"
+							VerticalAlignment="Center"
+							Margin="2">
+
+					<TextBox x:Name="PauseFromBox"
+							 PlaceholderText="от"
+							 FontSize="12"
+							 Width="60"
+							 Padding="6,4"
+							 Background="#6ca2d4"
+							 IsVisible="False"
+							 Margin="2"/>
+
+					<TextBox x:Name="PauseSingleBox"
+							 PlaceholderText="мс"
+							 FontSize="12"
+							 Width="80"
+							 Padding="6,4"
+							 Background="#6ca2d4"
+							 Margin="2"/>
+
+					<TextBox x:Name="PauseToBox"
+							 PlaceholderText="до"
+							 FontSize="12"
+							 Width="60"
+							 Padding="6,4"
+							 Background="#6ca2d4"
+							 IsVisible="False"
+							 Margin="2"/>
+
+				</StackPanel>
+
+				<ToggleButton Grid.Row="2" Grid.Column="2"
+							  x:Name="PauseRangeToggle"
+							  Content="✔"
+							  FontSize="11"
+							  Padding="8,4"
+							  Margin="10"
+							  Background ="#2b5d8c"
+							  VerticalAlignment="Center"/>
+
+				<!-- Строка 3: Размер пакетов -->
+				<TextBlock Grid.Row="3" Grid.Column="0"
+						   Text="Размер пакетов:"
+						   FontSize="13"
+						   Foreground="#2C5282"
+						   VerticalAlignment="Center"
+						   TextWrapping="Wrap"
+						   MinWidth="110"
+						   Margin="10"/>
+
+				<StackPanel Grid.Row="3" Grid.Column="1"
+							Orientation="Horizontal"
+							Spacing="5"
+							VerticalAlignment="Center"
+							Margin="2">
+
+					<TextBox x:Name="SizeFromBox"
+							 PlaceholderText="от"
+							 FontSize="12"
+							 Width="60"
+							 Padding="6,4"
+							 Background="#6ca2d4"
+							 IsVisible="False"
+							 Margin="2"/>
+
+					<TextBox x:Name="SizeSingleBox"
+							 PlaceholderText="байт"
+							 FontSize="12"
+							 Width="80"
+							 Padding="6,4"
+							 Background="#6ca2d4"
+							 Margin="2"/>
+
+					<TextBox x:Name="SizeToBox"
+							 PlaceholderText="до"
+							 FontSize="12"
+							 Width="60"
+							 Padding="6,4"
+							 Background="#6ca2d4"
+							 IsVisible="False"
+							 Margin="2"/>
+
+				</StackPanel>
+
+				<ToggleButton Grid.Row="3" Grid.Column="2"
+							  x:Name="SizeRangeToggle"
+							  Content="✔"
+							  Background ="#2b5d8c"
+							  FontSize="11"
+							  Padding="8,4"
+							  VerticalAlignment="Center"
+							  Margin="10"/>
+
+
+			</Grid>
+		</Border>
+
+		<!-- ЯЧЕЙКА 3: СТАТИСТИКА -->
+		<Border Grid.Row="1" Grid.Column="0"
+                Background="#E8F4FD"
+				BorderBrush="#90CDF4"
+				BorderThickness="1"
+				CornerRadius="8"
+				Margin="10">
+
+			<Grid Margin="10" ColumnSpacing="10">
+
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+				</Grid.RowDefinitions>
+
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="Auto"/>
+					<ColumnDefinition Width="*"/>
+					<ColumnDefinition Width="Auto"/>
+				</Grid.ColumnDefinitions>
+
+				<TextBlock Grid.Row ="0" Grid.Column ="0" Grid.ColumnSpan ="2" 
+						   Text="СТАТИСТИКА"
+                           FontSize="14"
+                           FontWeight="Bold"
+                           Foreground="#2C5282"
+                           Opacity="0.6"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Top"
+                           Margin="0,8,12,0"/>
+
+				<TextBlock Grid.Row="1" Grid.Column="0"
+						   Text="Скорость:"
+						   FontSize="13"
+						   Foreground="#2C5282"
+						   VerticalAlignment="Center"
+						   Margin="0,5,10,5"/>
+
+				<TextBlock Grid.Row="1" Grid.Column="1"
+						   x:Name="SpeedValue"
+						   Text="0 Кбит/с"
+						   FontSize="13"
+						   Foreground="#4A5568"
+						   VerticalAlignment="Center"
+						   Margin="0,5,0,5"/>
+
+				<TextBlock Grid.Row="2" Grid.Column="0"
+						   Text="Отправлено пакетов:"
+						   FontSize="13"
+						   Foreground="#2C5282"
+						   VerticalAlignment="Center"
+						   Margin="0,5,10,5"/>
+
+				<TextBlock Grid.Row="2" Grid.Column="1"
+						   x:Name="PacketsSentValue"
+						   Text="0"
+						   FontSize="13"
+						   Foreground="#4A5568"
+						   VerticalAlignment="Center"
+						   Margin="0,5,0,5"/>
+				
+				<TextBlock Grid.Row="3" Grid.Column="0"
+						   Text="Всего отправлено:"
+						   FontSize="13"
+						   Foreground="#2C5282"
+						   VerticalAlignment="Center"
+						   Margin="0,5,10,5"/>
+
+				<TextBlock Grid.Row="3" Grid.Column="1"
+						   x:Name="BytesSentValue"
+						   Text="0 байт"
+						   FontSize="13"
+						   Foreground="#4A5568"
+						   VerticalAlignment="Center"
+						   Margin="0,5,0,5"/>
+
+				<TextBlock Grid.Row="4" Grid.Column="0"
+						   Text="Время работы:"
+						   FontSize="13"
+						   Foreground="#2C5282"
+						   VerticalAlignment="Center"
+						   Margin="0,5,10,5"/>
+
+				<TextBlock Grid.Row="4" Grid.Column="1"
+						   x:Name="ElapsedTimeValue"
+						   Text="00:00:00"
+						   FontSize="13"
+						   Foreground="#4A5568"
+						   VerticalAlignment="Center"
+						   Margin="0,5,0,5"/>
+				
+				
+			</Grid>
+
+		</Border>
+
+		<!-- ЯЧЕЙКА 4: ДИАГРАММА -->
+		<Border Grid.Row="1" Grid.Column="1"
+                Background="#E8F4FD"
+				BorderBrush="#90CDF4"
+				BorderThickness="1"
+				CornerRadius="8"
+				Margin="10">
+
+			<Grid>
+				<TextBlock Text="ДИАГРАММА"
+                           FontSize="14"
+                           FontWeight="Bold"
+                           Foreground="#2C5282"
+                           Opacity="0.6"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Top"
+                           Margin="10"/>
+
+				<TextBlock Text="График не построен"
+                           FontSize="12"
+                           Foreground="#4A5568"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+			</Grid>
+
+		</Border>
+
+		<!-- ЯЧЕЙКА 5: ЛОГИ  -->
+		<Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                Background="#D5EAF9"
+                BorderBrush="#90CDF4"
+                BorderThickness="1"
+                CornerRadius="8"
+                Margin="5"
+                MinHeight="80">
+
+			<Grid>
+				<TextBlock Text="ЛОГИ"
+                           FontSize="14"
+                           FontWeight="Bold"
+                           Foreground="#2C5282"
+                           Opacity="0.6"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Top"
+                           Margin="12,8,0,0"/>
+
+				<TextBlock Text="Журнал событий пуст"
+                           FontSize="12"
+                           Foreground="#4A5568"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+			</Grid>
+
+		</Border>
+
+	</Grid>
+</Window>

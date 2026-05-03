@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Project.MainWindow"
+        Title="Моё приложение"
+        Width="400"
+        Height="280"
+        MinWidth="350"
+        MinHeight="250"
+        Background="#F0F4F8">
+
+	<StackPanel Margin="30"
+                VerticalAlignment="Center">
+
+		<!-- Заголовок -->
+		<TextBlock Text="Режим работы"
+                   FontSize="22"
+                   FontWeight="SemiBold"
+                   HorizontalAlignment="Center"
+                   Foreground="#2C5282"
+                   Margin="0,0,0,25"/>
+
+		<!-- Голубой прямоугольник с выбором -->
+		<Border Background="#EBF4FF"
+                BorderBrush="#90CDF4"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20"
+                Margin="0,0,0,25">
+
+			<StackPanel Orientation="Horizontal"
+                        Spacing="15"
+                        VerticalAlignment="Center">
+
+				<TextBlock Text="Режим:"
+                           FontSize="14"
+                           FontWeight="Medium"
+                           Foreground="#2C5282"
+                           Margin="0,0,0,12"/>
+
+				<ComboBox x:Name="ModeSelector"
+                          PlaceholderText="Выберите режим"
+                          FontSize="14"
+						  Foreground="Black"
+                          Background="White"
+                          BorderBrush="#90CDF4">
+					<ComboBoxItem Foreground="Black" Background="White"> Передать</ComboBoxItem>
+					<ComboBoxItem Foreground="Black" Background="White"> Принять</ComboBoxItem>
+				</ComboBox>
+
+			</StackPanel>
+		</Border>
+
+		<!-- Кнопка -->
+		<Button x:Name="ActionButton"
+                Content="Продолжить"
+                HorizontalAlignment="Center"
+                MinWidth="140"
+                Padding="15,10"
+                IsEnabled="False"
+                FontSize="14"
+                FontWeight="SemiBold"
+                Background="#3182CE"
+                Foreground="White"
+                CornerRadius="8"/>
+
+	</StackPanel>
+</Window>
