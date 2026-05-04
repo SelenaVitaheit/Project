@@ -25,7 +25,7 @@
 					<RowDefinition Height="Auto"/>
 					<RowDefinition Height="Auto"/>
 				</Grid.RowDefinitions>
-				
+
 				<Grid.ColumnDefinitions>
 					<ColumnDefinition Width="70"/>
 					<ColumnDefinition Width="*"/>
@@ -52,13 +52,13 @@
 						Orientation="Horizontal"
 						Spacing="5"
 						Margin="0,5,0,10">
-						<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
-						<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
-						<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
-						<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
-						<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
-						<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
-						<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+					<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+					<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
+					<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+					<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
+					<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+					<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
+					<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
 				</StackPanel>
 
 				<!-- Строка 2: Порт (подпись) -->
@@ -73,7 +73,7 @@
 						   Margin="0,5,0,10"
 						   Padding="8,6"
 						   Background="#6ca2d4"/>
-				
+
 
 				<!-- Протокол  -->
 				<TextBlock Grid.Row="3" Grid.Column="0"
@@ -321,7 +321,7 @@
 					<ColumnDefinition Width="Auto"/>
 				</Grid.ColumnDefinitions>
 
-				<TextBlock Grid.Row ="0" Grid.Column ="0" Grid.ColumnSpan ="2" 
+				<TextBlock Grid.Row ="0" Grid.Column ="0" Grid.ColumnSpan ="2"
 						   Text="СТАТИСТИКА"
                            FontSize="14"
                            FontWeight="Bold"
@@ -360,7 +360,7 @@
 						   Foreground="#4A5568"
 						   VerticalAlignment="Center"
 						   Margin="0,5,0,5"/>
-				
+
 				<TextBlock Grid.Row="3" Grid.Column="0"
 						   Text="Всего отправлено:"
 						   FontSize="13"
@@ -390,8 +390,8 @@
 						   Foreground="#4A5568"
 						   VerticalAlignment="Center"
 						   Margin="0,5,0,5"/>
-				
-				
+
+
 			</Grid>
 
 		</Border>
@@ -424,32 +424,63 @@
 		</Border>
 
 		<!-- ЯЧЕЙКА 5: ЛОГИ  -->
+		<!-- ЯЧЕЙКА 5: ЛОГИ И УПРАВЛЕНИЕ -->
 		<Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
-                Background="#D5EAF9"
-                BorderBrush="#90CDF4"
-                BorderThickness="1"
-                CornerRadius="8"
-                Margin="5"
-                MinHeight="80">
+				Background="#D5EAF9"
+				BorderBrush="#90CDF4"
+				BorderThickness="1"
+				CornerRadius="8"
+				Margin="10"
+				MinHeight="140">
 
-			<Grid>
-				<TextBlock Text="ЛОГИ"
-                           FontSize="14"
-                           FontWeight="Bold"
-                           Foreground="#2C5282"
-                           Opacity="0.6"
-                           HorizontalAlignment="Left"
-                           VerticalAlignment="Top"
-                           Margin="12,8,0,0"/>
+			<Grid Margin="10">
 
-				<TextBlock Text="Журнал событий пуст"
-                           FontSize="12"
-                           Foreground="#4A5568"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"/>
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="*"/>
+					<RowDefinition Height="Auto"/>
+				</Grid.RowDefinitions>
+
+				<!-- Заголовок -->
+				<TextBlock Grid.Row="0"
+						   Text="ЛОГИ"
+						   FontSize="14"
+						   FontWeight="Bold"
+						   Foreground="#2C5282"
+						   Opacity="0.6"
+						   Margin="0,0,0,8"/>
+
+				<!-- Список логов (скроллируемый) -->
+				<ScrollViewer Grid.Row="1"
+							  Background="White"
+							  CornerRadius="6"
+							  Margin="0,0,0,10"
+							  MaxHeight="80">
+
+					<ItemsControl x:Name="LogList" Margin="8">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<TextBlock Text="{Binding}"
+										   FontSize="11"
+										   Foreground="#4A5568"
+										   Margin="0,2,0,2"/>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+
+				</ScrollViewer>
+
+				<Button Grid.Row =" 3" Grid.Column="1"
+							x:Name="StartStopButton"
+							Content="▶ СТАРТ"
+							FontSize="12"
+							FontWeight="Bold"
+							Padding="20,8"
+							CornerRadius="6"
+							Background="#38A169"
+							Foreground="White"
+							Cursor="Hand"/>
 			</Grid>
-
 		</Border>
-
 	</Grid>
 </Window>

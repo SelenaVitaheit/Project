@@ -45,11 +45,11 @@ public partial class MainWindow : Window
                     var transmitWindow = new TransmitWindow();
                     transmitWindow.Show(this);
                 }
-                //else if (selectedMode == "Принять")
-                //{
-                //    var recieveWindow = new ReceiveWindow();
-                //    recieveWindow.Show(this);
-                //}
+                else if (selectedMode == "Принять")
+                {
+                    var recieveWindow = new ReceiveWindow();
+                    recieveWindow.Show(this);
+                }
             };
         }
     }

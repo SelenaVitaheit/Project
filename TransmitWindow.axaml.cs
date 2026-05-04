@@ -5,6 +5,7 @@ namespace Project;
 
 public partial class TransmitWindow : Window
 {
+    private bool _isRunning = false;
     public TransmitWindow()
     {
         InitializeComponent();
@@ -17,6 +18,28 @@ public partial class TransmitWindow : Window
 
         // Настройка переключения для размера
         SetupRangeToggle("SizeRangeToggle", "SizeSingleBox", "SizeFromBox", "SizeToBox");
+
+        var StartStopButton = this.Find<Button>("StartStopButton");
+        if (StartStopButton != null)
+        { 
+            StartStopButton.Click += (s, e) =>
+            {
+                if (!_isRunning)
+                {
+                    _isRunning = true;
+                    StartStopButton.Content = "| | СТОП";
+                    StartStopButton.Background = Avalonia.Media.Brush.Parse("#E53E3E");
+                }
+                else
+                {
+                    // СТОП
+                    _isRunning = false;
+                    StartStopButton.Content = "▶ СТАРТ";
+                    StartStopButton.Background = Avalonia.Media.Brush.Parse("#38A169");
+                }
+            };
+        }
+        
     }
 
     private void SetupRangeToggle(string toggleName, string singleName, string fromName, string toName)
@@ -44,4 +67,5 @@ public partial class TransmitWindow : Window
             toBox.IsVisible = isRange;
         };
     }
+
 }
