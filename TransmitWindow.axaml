@@ -9,7 +9,6 @@
 	<Grid RowDefinitions="*, *, auto"
           ColumnDefinitions="*, *">
 
-		<!-- ЯЧЕЙКА 1: СОКЕТ -->
 		<Border Grid.Row="0" Grid.Column="0"
 				Background="#E8F4FD"
 				BorderBrush="#90CDF4"
@@ -31,7 +30,6 @@
 					<ColumnDefinition Width="*"/>
 				</Grid.ColumnDefinitions>
 
-				<!-- Строка 0: заголовок СОКЕТ -->
 				<TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan ="2"
 						   Text="СОКЕТ"
 						   FontSize="14"
@@ -40,34 +38,32 @@
 						   Opacity="0.6"
 						   Margin="0,0,0,10"/>
 
-				<!-- Строка 1: Куда (подпись) -->
 				<TextBlock Grid.Row="1" Grid.Column="0"
 						   Text="Куда:"
 						   FontSize="13"
 						   Foreground="#2C5282"
 						   Margin="0,5,0,5"/>
 
-				<!-- поле ввода IP -->
 				<StackPanel Grid.Row="1" Grid.Column="1"
 						Orientation="Horizontal"
 						Spacing="5"
 						Margin="0,5,0,10">
-					<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+					<TextBox x:Name="IpPart1" PlaceholderText="127" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
 					<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
-					<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+					<TextBox x:Name="IpPart2" PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
 					<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
-					<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+					<TextBox x:Name="IpPart3" PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
 					<TextBlock Text="." VerticalAlignment="Center" Foreground="#2C5282" FontSize="14"/>
-					<TextBox PlaceholderText="0" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
+					<TextBox x:Name="IpPart4" PlaceholderText="1" Width="50" TextAlignment="Center" MaxLength="3" Background="#6ca2d4"/>
 				</StackPanel>
 
-				<!-- Строка 2: Порт (подпись) -->
 				<TextBlock Grid.Row="2" Grid.Column="0"
 						   Text="Порт:"
 						   FontSize="13"
 						   Foreground="#2C5282"
 						   Margin="0,5,0,5"/>
 				<TextBox Grid.Row="2" Grid.Column="1"
+						   x:Name="PortTextBox"
 						   PlaceholderText="Номер порта"
 						   FontSize="13"
 						   Margin="0,5,0,10"
@@ -75,16 +71,16 @@
 						   Background="#6ca2d4"/>
 
 
-				<!-- Протокол  -->
 				<TextBlock Grid.Row="3" Grid.Column="0"
 						   Text="Протокол:"
 						   FontSize="13"
 						   Foreground="#2C5282"
 						   Margin="0,10,0,20"/>
 
-				<!-- выпадающий список -->
 				<ComboBox Grid.Row="3" Grid.Column="1"
+						  x:Name="ProtocolSelector"
 						  PlaceholderText="Выберите протокол"
+						  SelectedIndex="1"
 						  FontSize="12"
 						  Margin="0,5,0,0"
 						  Padding="8,6"
@@ -96,7 +92,6 @@
 			</Grid>
 		</Border>
 
-		<!-- ЯЧЕЙКА 2: ХАРАКТЕРИСТИКИ -->
 		<Border Grid.Row="0" Grid.Column="1"
 				Background="#E8F4FD"
 				BorderBrush="#90CDF4"
@@ -120,7 +115,6 @@
 					<ColumnDefinition Width="Auto"/>
 				</Grid.ColumnDefinitions>
 
-				<!-- Заголовок -->
 				<TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
 						   Text="ХАРАКТЕРИСТИКИ"
 						   FontSize="14"
@@ -129,7 +123,6 @@
 						   Opacity="0.6"
 						   Margin="0,0,0,10"/>
 
-				<!-- Строка 1: Количество пакетов -->
 				<TextBlock Grid.Row="1" Grid.Column="0"
 						   Text="Количество пакетов:"
 						   FontSize="13"
@@ -139,14 +132,12 @@
 						   MinWidth="110"
 						   Margin="10"/>
 
-				<!-- Поле для ввода (одиночное или диапазон) -->
 				<StackPanel Grid.Row="1" Grid.Column="1"
 							Orientation="Horizontal"
 							Spacing="5"
 							VerticalAlignment="Center"
 							Margin="2">
 
-					<!-- Диапазон "от" -->
 					<TextBox x:Name="PacketsFromBox"
 							 PlaceholderText="от"
 							 FontSize="12"
@@ -156,7 +147,6 @@
 							 IsVisible="False"
 							 Margin="2"/>
 
-					<!-- Одиночное поле -->
 					<TextBox x:Name="PacketsSingleBox"
 							 PlaceholderText="число"
 							 FontSize="12"
@@ -165,7 +155,6 @@
 							 Background="#6ca2d4"
 							 Margin="2"/>
 
-					<!-- Диапазон "до" -->
 					<TextBox x:Name="PacketsToBox"
 							 PlaceholderText="до"
 							 FontSize="12"
@@ -177,7 +166,6 @@
 
 				</StackPanel>
 
-				<!-- Кнопка переключения диапазона -->
 				<ToggleButton Grid.Row="1" Grid.Column="2"
 							  x:Name="PacketsRangeToggle"
 							  Content="✔"
@@ -187,7 +175,6 @@
 							  Margin="10"
 							  VerticalAlignment="Center"/>
 
-				<!-- Строка 2: Пауза между пакетами -->
 				<TextBlock Grid.Row="2" Grid.Column="0"
 						   Text="Пауза между пакетами:"
 						   FontSize="13"
@@ -240,7 +227,6 @@
 							  Background ="#2b5d8c"
 							  VerticalAlignment="Center"/>
 
-				<!-- Строка 3: Размер пакетов -->
 				<TextBlock Grid.Row="3" Grid.Column="0"
 						   Text="Размер пакетов:"
 						   FontSize="13"
@@ -293,11 +279,9 @@
 							  VerticalAlignment="Center"
 							  Margin="10"/>
 
-
 			</Grid>
 		</Border>
 
-		<!-- ЯЧЕЙКА 3: СТАТИСТИКА -->
 		<Border Grid.Row="1" Grid.Column="0"
                 Background="#E8F4FD"
 				BorderBrush="#90CDF4"
@@ -391,12 +375,10 @@
 						   VerticalAlignment="Center"
 						   Margin="0,5,0,5"/>
 
-
 			</Grid>
 
 		</Border>
 
-		<!-- ЯЧЕЙКА 4: ДИАГРАММА -->
 		<Border Grid.Row="1" Grid.Column="1"
                 Background="#E8F4FD"
 				BorderBrush="#90CDF4"
@@ -423,8 +405,6 @@
 
 		</Border>
 
-		<!-- ЯЧЕЙКА 5: ЛОГИ  -->
-		<!-- ЯЧЕЙКА 5: ЛОГИ И УПРАВЛЕНИЕ -->
 		<Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
 				Background="#D5EAF9"
 				BorderBrush="#90CDF4"
@@ -441,7 +421,6 @@
 					<RowDefinition Height="Auto"/>
 				</Grid.RowDefinitions>
 
-				<!-- Заголовок -->
 				<TextBlock Grid.Row="0"
 						   Text="ЛОГИ"
 						   FontSize="14"
@@ -450,7 +429,6 @@
 						   Opacity="0.6"
 						   Margin="0,0,0,8"/>
 
-				<!-- Список логов (скроллируемый) -->
 				<ScrollViewer Grid.Row="1"
 							  Background="White"
 							  CornerRadius="6"

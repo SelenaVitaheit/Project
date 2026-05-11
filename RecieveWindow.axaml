@@ -23,6 +23,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <Grid.ColumnDefinitions>
@@ -51,6 +52,7 @@
                           x:Name="ProcessComboBox"
                           PlaceholderText="Выберите процесс"
                           FontSize="13"
+                          Foreground="#2C5282"
                           Margin="0,5,0,10"
                           Padding="8,6"
                           Background="White"/>
@@ -69,7 +71,17 @@
                          FontSize="13"
                          Margin="0,5,0,10"
                          Padding="8,6"
+                         Foreground="#2C5282"
                          Background="White"/>
+                <TextBlock Grid.Row="3" Grid.Column="0"
+						   Text="Протокол:" FontSize="13" Foreground="#2C5282" VerticalAlignment="Center" Margin="0,5,10,5"/>
+
+				<ComboBox Grid.Row="3" Grid.Column="1"
+						  x:Name="ProtocolSelector" SelectedIndex="1"
+						  FontSize="13" Foreground="#2C5282" Margin="0,5,0,10" Padding="8,6" Background="White" HorizontalAlignment="Stretch">
+					<ComboBoxItem>TCP</ComboBoxItem>
+					<ComboBoxItem>UDP</ComboBoxItem>
+				</ComboBox>
 
             </Grid>
         </Border>
