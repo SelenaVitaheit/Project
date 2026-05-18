@@ -20,11 +20,10 @@ public class Getter : NetworkWorkerBase
         var netProto = Parameters.Protocol == ProtocolType.TCP ? System.Net.Sockets.ProtocolType.Tcp : System.Net.Sockets.ProtocolType.Udp;
 
         using Socket listener = new Socket(AddressFamily.InterNetwork, sockType, netProto);
-        // Парсим IP из параметров. Если что-то не так, по умолчанию слушаем всё (Any)
         IPAddress bindIp = IPAddress.TryParse(Parameters.IpAddress, out var parsedIp) ? parsedIp : IPAddress.Any;
         listener.Bind(new IPEndPoint(bindIp, Parameters.Port));
 
-        byte[] buffer = ArrayPool<byte>.Shared.Rent(65536); // Большой буфер для приема
+        byte[] buffer = ArrayPool<byte>.Shared.Rent(65536); 
         Log($"[{Parameters.Protocol}] Слушаю порт {Parameters.Port}...");
 
         try
@@ -39,7 +38,7 @@ public class Getter : NetworkWorkerBase
                     await ReceiveLoopAsync(client, buffer, token);
                 }
             }
-            else // UDP
+            else 
             {
                 await ReceiveLoopAsync(listener, buffer, token);
             }
@@ -61,12 +60,9 @@ public class Getter : NetworkWorkerBase
             if (received == 0)
                 break; // Для TCP означает, что клиент разорвал соединение
 
-            // Увеличиваем счетчики для UI
             Interlocked.Add(ref TotalBytesReceived, received);
             Interlocked.Increment(ref TotalPacketsReceived);
 
-            // Здесь при необходимости можно читать константу и длину из пакета, 
-            // используя BinaryPrimitives (как мы делали при отправке).
         }
     }
 }

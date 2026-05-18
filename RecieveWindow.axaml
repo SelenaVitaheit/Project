@@ -1,258 +1,81 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sp="clr-namespace:ScottPlot.Avalonia;assembly=ScottPlot.Avalonia"
         x:Class="Project.ReceiveWindow"
-        Title="Получение данных"
-        Width="800"
-        Height="600"
-        Background="#F0F4F8">
+        Title="Получение данных" Width="800" Height="600" Background="#F0F4F8">
 
-    <Grid RowDefinitions="*, *, auto"
-          ColumnDefinitions="*, *">
+    <Grid RowDefinitions="*, *, auto" ColumnDefinitions="*, *">
 
-        <!-- ЯЧЕЙКА 1: СОКЕТ -->
-        <Border Grid.Row="0" Grid.Column="0"
-                Background="#E8F4FD"
-                BorderBrush="#90CDF4"
-                BorderThickness="1"
-                CornerRadius="8"
-                Margin="10">
-
+        <Border Grid.Row="0" Grid.Column="0" Background="#E8F4FD" BorderBrush="#90CDF4" BorderThickness="1" CornerRadius="8" Margin="10">
             <Grid Margin="10">
-
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="70"/>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="70"/><ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Заголовок -->
-                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                           Text="СОКЕТ"
-                           FontSize="14"
-                           FontWeight="Bold"
-                           Foreground="#2C5282"
-                           Opacity="0.6"
-                           Margin="0,0,0,10"/>
-
-                <!-- Откуда -->
-                <TextBlock Grid.Row="1" Grid.Column="0"
-                           Text="Откуда:"
-                           FontSize="13"
-                           Foreground="#2C5282"
-                           VerticalAlignment="Center"
-                           Margin="0,5,10,5"/>
-
-                <ComboBox Grid.Row="1" Grid.Column="1"
-                          x:Name="ProcessComboBox"
-                          PlaceholderText="Выберите процесс"
-                          FontSize="13"
-                          Foreground="#2C5282"
-                          Margin="0,5,0,10"
-                          Padding="8,6"
-                          Background="White"/>
-
-                <!-- Порт -->
-                <TextBlock Grid.Row="2" Grid.Column="0"
-                           Text="Порт:"
-                           FontSize="13"
-                           Foreground="#2C5282"
-                           VerticalAlignment="Center"
-                           Margin="0,5,10,5"/>
-
-                <TextBox Grid.Row="2" Grid.Column="1"
-                         x:Name="PortTextBox"
-                         PlaceholderText="Номер порта"
-                         FontSize="13"
-                         Margin="0,5,0,10"
-                         Padding="8,6"
-                         Foreground="#2C5282"
-                         Background="White"/>
-                <TextBlock Grid.Row="3" Grid.Column="0"
-						   Text="Протокол:" FontSize="13" Foreground="#2C5282" VerticalAlignment="Center" Margin="0,5,10,5"/>
-
-				<ComboBox Grid.Row="3" Grid.Column="1"
-						  x:Name="ProtocolSelector" SelectedIndex="1"
-						  FontSize="13" Foreground="#2C5282" Margin="0,5,0,10" Padding="8,6" Background="White" HorizontalAlignment="Stretch">
-					<ComboBoxItem>TCP</ComboBoxItem>
-					<ComboBoxItem>UDP</ComboBoxItem>
-				</ComboBox>
-
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="СОКЕТ" FontSize="14" FontWeight="Bold" Foreground="#2C5282" Opacity="0.6" Margin="0,0,0,10"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Откуда:" FontSize="13" Foreground="#2C5282" VerticalAlignment="Center" Margin="0,5,10,5"/>
+                <ComboBox Grid.Row="1" Grid.Column="1" x:Name="ProcessComboBox" FontSize="13" Foreground="#2C5282" Margin="0,5,0,10" Padding="8,6" Background="White"/>
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Порт:" FontSize="13" Foreground="#2C5282" VerticalAlignment="Center" Margin="0,5,10,5"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="PortTextBox" Text="12345" FontSize="13" Margin="0,5,0,10" Padding="8,6" Foreground="#2C5282" Background="White"/>
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Протокол:" FontSize="13" Foreground="#2C5282" VerticalAlignment="Center" Margin="0,5,10,5"/>
+                <ComboBox Grid.Row="3" Grid.Column="1" x:Name="ProtocolSelector" SelectedIndex="1" FontSize="13" Foreground="#2C5282" Margin="0,5,0,10" Padding="8,6" Background="White" HorizontalAlignment="Stretch">
+                    <ComboBoxItem>TCP</ComboBoxItem><ComboBoxItem>UDP</ComboBoxItem>
+                </ComboBox>
             </Grid>
         </Border>
 
-        <!-- ЯЧЕЙКА 2: СТАТИСТИКА -->
-        <Border Grid.Row="0" Grid.Column="1"
-                Background="#E8F4FD"
-                BorderBrush="#90CDF4"
-                BorderThickness="1"
-                CornerRadius="8"
-                Margin="10">
-
+        <Border Grid.Row="0" Grid.Column="1" Background="#E8F4FD" BorderBrush="#90CDF4" BorderThickness="1" CornerRadius="8" Margin="10">
             <Grid Margin="10">
-                
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                           Text="СТАТИСТИКА"
-                           FontSize="14"
-                           FontWeight="Bold"
-                           Foreground="#2C5282"
-                           Opacity="0.6"
-                           Margin="0,0,0,10"/>
-
-                <TextBlock Grid.Row="1" Grid.Column="0"
-                           Text="Принято данных:"
-                           FontSize="13"
-                           Foreground="#2C5282"
-                           VerticalAlignment="Center"
-                           Margin="0,5,10,5"/>
-
-                <TextBlock Grid.Row="1" Grid.Column="1"
-                           x:Name="DataReceivedValue"
-                           Text="0 байт"
-                           FontSize="13"
-                           Foreground="#4A5568"
-                           VerticalAlignment="Center"
-                           Margin="0,5,0,5"/>
-
-                <TextBlock Grid.Row="2" Grid.Column="0"
-                           Text="Принято пакетов:"
-                           FontSize="13"
-                           Foreground="#2C5282"
-                           VerticalAlignment="Center"
-                           Margin="0,5,10,5"/>
-
-                <TextBlock Grid.Row="2" Grid.Column="1"
-                           x:Name="PacketsReceivedValue"
-                           Text="0"
-                           FontSize="13"
-                           Foreground="#4A5568"
-                           VerticalAlignment="Center"
-                           Margin="0,5,0,5"/>
-
-                <TextBlock Grid.Row="3" Grid.Column="0"
-                           Text="Скорость:"
-                           FontSize="13"
-                           Foreground="#2C5282"
-                           VerticalAlignment="Center"
-                           Margin="0,5,10,5"/>
-
-                <TextBlock Grid.Row="3" Grid.Column="1"
-                           x:Name="SpeedValue"
-                           Text="0 Кбит/с"
-                           FontSize="13"
-                           Foreground="#4A5568"
-                           VerticalAlignment="Center"
-                           Margin="0,5,0,5"/>
-
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="СТАТИСТИКА" FontSize="14" FontWeight="Bold" Foreground="#2C5282" Opacity="0.6" Margin="0,0,0,10"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Принято данных:" FontSize="13" Foreground="#2C5282" VerticalAlignment="Center" Margin="0,5,10,5"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DataReceivedValue" Text="0 байт" FontSize="13" Foreground="#4A5568" VerticalAlignment="Center" Margin="0,5,0,5"/>
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Принято пакетов:" FontSize="13" Foreground="#2C5282" VerticalAlignment="Center" Margin="0,5,10,5"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="PacketsReceivedValue" Text="0" FontSize="13" Foreground="#4A5568" VerticalAlignment="Center" Margin="0,5,0,5"/>
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Скорость:" FontSize="13" Foreground="#2C5282" VerticalAlignment="Center" Margin="0,5,10,5"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="SpeedValue" Text="0 Кбит/с" FontSize="13" Foreground="#4A5568" VerticalAlignment="Center" Margin="0,5,0,5"/>
             </Grid>
         </Border>
 
-        <!-- ЯЧЕЙКА 3: ДИАГРАММА -->
-        <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
-                Background="#E8F4FD"
-                BorderBrush="#90CDF4"
-                BorderThickness="1"
-                CornerRadius="8"
-                Margin="10">
-
+        <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Background="#E8F4FD" BorderBrush="#90CDF4" BorderThickness="1" CornerRadius="8" Margin="10">
             <Grid>
-                <TextBlock Text="ДИАГРАММА"
-                           FontSize="14"
-                           FontWeight="Bold"
-                           Foreground="#2C5282"
-                           Opacity="0.6"
-                           HorizontalAlignment="Left"
-                           VerticalAlignment="Top"
-                           Margin="10"/>
-
-                <TextBlock Text="График не построен"
-                           FontSize="12"
-                           Foreground="#4A5568"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"/>
+                <TextBlock Text="ДИАГРАММА" FontSize="14" FontWeight="Bold" Foreground="#2C5282" Opacity="0.6" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10"/>
+                <Border Margin="10,35,10,10" Background="White" CornerRadius="4" ClipToBounds="True">
+                    <sp:AvaPlot x:Name="SpeedChart" />
+                </Border>
             </Grid>
         </Border>
 
-        <!-- ЯЧЕЙКА 4: ЛОГИ И УПРАВЛЕНИЕ -->
-        <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
-                Background="#D5EAF9"
-                BorderBrush="#90CDF4"
-                BorderThickness="1"
-                CornerRadius="8"
-                Margin="10"
-                MinHeight="140">
-
+        <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Background="#D5EAF9" BorderBrush="#90CDF4" BorderThickness="1" CornerRadius="8" Margin="10" MinHeight="140">
             <Grid Margin="10">
-                
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <TextBlock Grid.Row="0" Grid.Column="0"
-                           Text="ЛОГИ"
-                           FontSize="14"
-                           FontWeight="Bold"
-                           Foreground="#2C5282"
-                           Opacity="0.6"
-                           Margin="0,0,0,8"/>
-
-                <ScrollViewer Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
-                              Background="White"
-                              CornerRadius="6"
-                              Margin="0,0,0,10"
-                              MaxHeight="80">
-
+                <TextBlock Grid.Row="0" Text="ЛОГИ" FontSize="14" FontWeight="Bold" Foreground="#2C5282" Opacity="0.6" Margin="0,0,0,8"/>
+                <ScrollViewer Grid.Row="1" Background="White" CornerRadius="6" Margin="0,0,10,10" MaxHeight="80">
                     <ItemsControl x:Name="LogList" Margin="8">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding}"
-                                           FontSize="11"
-                                           Foreground="#4A5568"
-                                           Margin="0,2,0,2"/>
+                                <TextBlock Text="{Binding}" FontSize="11" Foreground="#4A5568" Margin="0,2,0,2"/>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </ScrollViewer>
-
-               
-
-                <Button Grid.Row="2" 
-                        x:Name="StartStopButton"
-                        Content="▶ СТАРТ"
-                        FontSize="12"
-                        FontWeight="Bold"
-                        Padding="20,8"
-                        CornerRadius="6"
-                        Background="#38A169"
-                        Foreground="White"
-                        Cursor="Hand"/>
-
+                <Button Grid.Row="1" Grid.Column="1" x:Name="StartStopButton" Content="▶ СТАРТ" FontSize="12" FontWeight="Bold" Padding="20,8" CornerRadius="6" Background="#38A169" Foreground="White" Cursor="Hand" VerticalAlignment="Stretch"/>
             </Grid>
         </Border>
-
     </Grid>
 </Window>

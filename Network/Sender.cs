@@ -11,7 +11,7 @@ public class Sender : NetworkWorkerBase
 {
     private const int ConstantValue = 0x41424344; // 4 байта константы
 
-    // Потокобезопасные счетчики для UI
+
     public long TotalBytesSent;
     public long TotalPacketsSent;
 
@@ -49,13 +49,12 @@ public class Sender : NetworkWorkerBase
                 int payloadSize = GetRandomValue(Parameters.MinPayload, Parameters.MaxPayload);
                 int totalPacketSize = 24 + payloadSize;
 
-                // Формируем пакет прямо в памяти
                 Span<byte> span = buffer.AsSpan(0, totalPacketSize);
                 BinaryPrimitives.WriteInt32LittleEndian(span.Slice(0, 4), ConstantValue);
                 BinaryPrimitives.WriteInt32LittleEndian(span.Slice(4, 4), totalPacketSize); // Длина
                 BinaryPrimitives.WriteInt64LittleEndian(span.Slice(8, 8), counter);         // Счетчик
                 BinaryPrimitives.WriteInt64LittleEndian(span.Slice(16, 8), DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); // Время
-                span.Slice(24, payloadSize).Clear(); // Заполнитель (забиваем нулями)
+                span.Slice(24, payloadSize).Clear(); // Заполнитель 
 
                 int sent = await socket.SendAsync(buffer.AsMemory(0, totalPacketSize), SocketFlags.None, token);
 
@@ -72,7 +71,7 @@ public class Sender : NetworkWorkerBase
         catch (Exception ex) { Log($"Ошибка отправки: {ex.Message}"); }
         finally
         {
-            ArrayPool<byte>.Shared.Return(buffer); // Обязательно возвращаем буфер
+            ArrayPool<byte>.Shared.Return(buffer); 
         }
     }
 }
